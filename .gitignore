@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js and Vercel
+.next/
+out/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# Tests
+test-results/
+playwright-report/
+blob-report/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Inputs of the maintainer, such as original fonts and pictures
+_inputs/
+
+# System
+.DS_Store
+Thumbs.db
+npm-debug.log*

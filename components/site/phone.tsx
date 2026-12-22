@@ -17,7 +17,9 @@ export interface PhoneProps {
   /** Describes what the screen shows. */
   alt: string;
   /** Colour behind the status bar; matches the top of the screenshot. */
-  statusBar?: string;
+  statusBar: string;
+  /** Draw the clock and the battery in white, for a dark top of the screen. */
+  isStatusBarLight?: boolean;
   /** How wide the phone is drawn, for the `sizes` of the picture. */
   sizes: string;
   /** Load the picture at once, for the first screen of the page. */
@@ -29,15 +31,17 @@ export interface PhoneProps {
 export function Phone({
   screen,
   alt,
-  statusBar = "#ffffff",
+  statusBar,
+  isStatusBarLight = false,
   sizes,
   preload = false,
   className,
 }: PhoneProps) {
+  const icons = isStatusBarLight ? "text-white" : "text-black";
   return (
     <div
       className={cn(
-        "relative rounded-[13.5%/6.2%] bg-[#0d0d0d] p-[3.2%] ring-[1.5px] ring-white/15 ring-inset",
+        "relative rounded-[13.5%/6.2%] bg-ink p-[3.2%] shadow-[0_30px_60px_rgb(28_58_92/0.28)]",
         className,
       )}
     >
@@ -46,13 +50,13 @@ export function Phone({
         style={{ backgroundColor: statusBar }}
       >
         {/* 47 of the 899 points of the screen are the status bar. */}
-        <div aria-hidden className="relative h-0 pb-[12%]">
-          <span className="absolute top-[38%] left-[9%] text-[clamp(6px,3.4cqw,13px)] font-semibold tracking-tight text-black">
+        <div aria-hidden className={cn("relative h-0 pb-[12%]", icons)}>
+          <span className="absolute top-[38%] left-[9%] text-[clamp(6px,3.4cqw,13px)] font-semibold tracking-tight">
             08:30
           </span>
           <span className="absolute top-[30%] left-1/2 h-[42%] w-[31%] -translate-x-1/2 rounded-full bg-black" />
-          <span className="absolute top-[42%] right-[9%] h-[22%] w-[7%] rounded-[3px] border border-black/70 p-px">
-            <span className="block h-full w-[78%] rounded-[1.5px] bg-black" />
+          <span className="absolute top-[42%] right-[9%] h-[22%] w-[7%] rounded-[3px] border border-current/70 p-px">
+            <span className="block h-full w-[78%] rounded-[1.5px] bg-current" />
           </span>
         </div>
         <Image

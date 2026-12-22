@@ -1,6 +1,6 @@
 /**
  * @file site.spec.ts
- * @description End-to-end tests of the website: content, the carousel, the legal pages,
+ * @description End-to-end tests of the website: content, fonts, motion, the legal pages,
  *   accessibility with axe, security headers and the files for search engines.
  * @author ChamathDilshanC
  * @created 2026-12-22
@@ -40,17 +40,17 @@ test.describe("home page", () => {
       }),
     ).toBeVisible();
     for (const name of [
-      "Everything a day on the road needs",
-      "From an idea to the road in four stops",
-      "A closer look",
+      "Everything for the road, and calm to look at.",
+      "Four steps to a good day out.",
       "Good to know",
-      "Your next trip starts here",
+      "Coming to the App Store and Google Play.",
     ]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
     }
     await expect(page.getByRole("link", { name: "© OpenStreetMap contributors" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Powered by Geoapify" })).toBeVisible();
     await expect(page.getByRole("link", { name: "MET Norway" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "CC BY 4.0" })).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(errors).toEqual([]);
   });
@@ -67,6 +67,11 @@ test.describe("home page", () => {
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Good to know" })).toBeVisible();
+    // The answers are native disclosures, so they open without JavaScript too.
+    await page.getByText("Do I need an account?").click();
+    await expect(
+      page.getByText("You can look around, explore and plan without one."),
+    ).toBeVisible();
     await context.close();
   });
 
@@ -78,69 +83,56 @@ test.describe("home page", () => {
     expect(overflow).toBe(0);
   });
 
-  test("opens an answer of the FAQ", async ({ page }) => {
+  test("shows the first answer and opens and closes the others", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Do I need an account?" }).click();
-    await expect(
-      page.getByText("You can look around, explore and plan without one."),
-    ).toBeVisible();
-  });
-});
-
-test.describe("screens carousel", () => {
-  test("moves with the buttons, the dots and the arrow keys", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/#screens");
-    const carousel = page.getByRole("region", { name: "Screens of the app" });
-    const title = carousel.getByRole("heading", { level: 3 });
-    await expect(title).toHaveText("Start with a place");
-
-    await carousel.getByRole("button", { name: "Next screen" }).click();
-    await expect(title).toHaveText("Explore nearby");
-    await carousel.getByRole("button", { name: "Previous screen" }).click();
-    await carousel.getByRole("button", { name: "Previous screen" }).click();
-    await expect(title).toHaveText("தமிழில்");
-
-    await carousel.getByRole("button", { name: "Show screen 4: Weather by the hour" }).click();
-    await expect(title).toHaveText("Weather by the hour");
-    await page.keyboard.press("ArrowRight");
-    await expect(title).toHaveText("Plan the day");
+    await expect(page.getByText("Serisara is being tested now. It will come")).toBeVisible();
+    const answer = page.getByText("You can look around, explore and plan without one.");
+    await expect(answer).toBeHidden();
+    await page.getByText("Do I need an account?").click();
+    await expect(answer).toBeVisible();
+    await page.getByText("Do I need an account?").click();
+    await expect(answer).toBeHidden();
   });
 
-  test("shows only the current screen to assistive technology", async ({ page }) => {
-    await page.goto("/#screens");
-    const slides = page.locator('[aria-roledescription="slide"]');
-    await expect(slides).toHaveCount(8);
-    await expect(slides.and(page.locator(':not([aria-hidden="true"])'))).toHaveCount(1);
+  test("shows real screenshots of the app in the hero", async ({ page }) => {
+    await page.goto("/");
+    for (const alt of [/^Home screen of Serisara/, /^The weather at Diyaluma Falls/, /^A route/]) {
+      const image = page.getByRole("img", { name: alt });
+      await expect(image).toBeVisible();
+      // A broken file would leave the picture empty.
+      await expect
+        .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+        .toBeGreaterThan(0);
+    }
   });
 
-  test("moves by itself until it is paused", async ({ page }) => {
-    await page.clock.install();
-    await page.goto("/#screens");
-    const carousel = page.getByRole("region", { name: "Screens of the app" });
-    const title = carousel.getByRole("heading", { level: 3 });
-    // The pause button appears once the page is hydrated and the timer runs.
-    await expect(carousel.getByRole("button", { name: "Pause the screens" })).toBeVisible();
-    await page.mouse.move(0, 0);
-    await page.clock.runFor(4600);
-    await expect(title).toHaveText("Explore nearby");
-
-    await carousel.getByRole("button", { name: "Pause the screens" }).click();
-    await page.mouse.move(0, 0);
-    await page.locator("body").focus();
-    await page.clock.runFor(10_000);
-    await expect(title).toHaveText("Explore nearby");
-    await expect(carousel.getByRole("button", { name: "Play the screens" })).toBeVisible();
+  test("draws Sinhala and Tamil with Noto and headings with Montserrat", async ({ page }) => {
+    await page.goto("/");
+    const family = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((element) => getComputedStyle(element).fontFamily);
+    expect(await family("h1")).toMatch(/^"?Montserrat/);
+    expect(await family("body")).toMatch(/^"?Inter/);
+    expect(await family('li[lang="si"]')).toContain("Noto Sans Sinhala");
+    expect(await family('li[lang="ta"]')).toContain("Noto Sans Tamil");
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() =>
+      [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family),
+    );
+    expect(loaded.join(",")).toMatch(/Noto Sans Sinhala/);
+    expect(loaded.join(",")).toMatch(/Noto Sans Tamil/);
+    expect(loaded.join(",")).not.toMatch(/Company/i);
   });
 
   test("stands still with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.clock.install();
-    await page.goto("/#screens");
-    const carousel = page.getByRole("region", { name: "Screens of the app" });
-    await page.clock.runFor(10_000);
-    await expect(carousel.getByRole("heading", { level: 3 })).toHaveText("Start with a place");
-    await expect(carousel.getByRole("button", { name: "Pause the screens" })).toHaveCount(0);
+    await page.goto("/");
+    const animations = await page.evaluate(() =>
+      document.getAnimations().map((animation) => (animation as CSSAnimation).animationName),
+    );
+    expect(animations).toEqual([]);
   });
 });
 

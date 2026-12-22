@@ -1,6 +1,6 @@
 # Serisara website
 
-Product website of Serisara, a Sri Lankan travel guide and multi-stop trip planner: what the app does, its screens, answers to common questions, and the terms of use and privacy policy.
+Product website of Serisara, a Sri Lankan travel guide and multi-stop trip planner: what the app does, how it works, answers to common questions, and the terms of use and privacy policy.
 
 **Stack:** Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, shadcn/ui on Base UI. Every page is prerendered; the site has no server code, database or API of its own.
 
@@ -8,7 +8,7 @@ Product website of Serisara, a Sri Lankan travel guide and multi-stop trip plann
 
 | Part                                                                            | State                                                                                       |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Home page: hero, features, how it works, screens carousel, FAQ, coming soon     | Implemented                                                                                 |
+| Home page: hero with three screens, features, how it works, FAQ, coming soon    | Implemented                                                                                 |
 | `/privacy` and `/terms` in English, Sinhala and Tamil, from the backend's texts | Implemented. The texts are **drafts**: they say so and ask search engines not to index them |
 | 404 page, sitemap, robots.txt, web manifest, icons, social image                | Implemented                                                                                 |
 | Security headers                                                                | Implemented, see [next.config.ts](next.config.ts)                                           |
@@ -34,10 +34,10 @@ No environment variable is needed. [.env.example](.env.example) lists the option
 | ---------------------- | --------------------------------------------------------------------------------------------- |
 | `app/`                 | Routes, metadata files (icons, social image, sitemap, robots, manifest), fonts, global styles |
 | `components/sections/` | The sections of the home page with their texts                                                |
-| `components/site/`     | Header, footer, phone frame, phone carousel, reveal on scroll                                 |
+| `components/site/`     | Header, footer, phone frame, reveal on scroll                                                 |
 | `components/brand/`    | The logo and its mark as inline SVG                                                           |
 | `components/legal/`    | The page of a legal text                                                                      |
-| `components/ui/`       | shadcn/ui components (accordion, button)                                                      |
+| `components/ui/`       | shadcn/ui components (button)                                                                 |
 | `content/legal.json`   | Copy of the backend's legal texts, made by a script                                           |
 | `assets/screens/`      | Screenshots of the app                                                                        |
 | `lib/`                 | Site facts, rendering of the legal texts, the `cn` helper                                     |
@@ -61,13 +61,13 @@ The link to delete an account points to the API, which serves that page.
 
 ## Screenshots
 
-They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode. Sign-in, the code screen and the profile are left out, because they show the demo address and code. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
+They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode, on 2026-12-22 after the redesign of the app. The hero shows the home screen, the weather and a route. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
 
 ## Design
 
-Colours, logo and type follow `docs/BRAND.md` of the main repository. Headings use Company (a commercial font of the maintainer; this repository must stay private), the rest Inter. Company has Latin letters only, so Sinhala and Tamil use the system's fonts.
+Colours, logo and type follow `docs/BRAND.md` of the main repository and the approved redesign of 2026-12-22: a light day sky behind the hero, frosted glass, a blue sky card for the weather and a night sky for the download band. Headings use Montserrat (600 and 700), the rest Inter (400 to 700). Both have Latin letters only, so Noto Sans Sinhala and Noto Sans Tamil draw Sinhala and Tamil. All four are under the SIL Open Font License; `next/font` downloads them at build time and the site serves them itself, so no request goes to Google. The two Noto fonts are not preloaded; they load only where such text appears.
 
-Motion: sections fade and slide in on scroll, the feature cards one after another, the hero's road draws itself and its stop pulses, and the carousel turns every 4.5 seconds. With reduced motion all of it stands still, and the carousel does not turn by itself. Without JavaScript every section is visible.
+Motion: the hero rises in, its middle phone lifts and settles once (4.8 seconds, under the five seconds after which WCAG 2.2.2 asks for a pause button), and sections fade and slide in on scroll, the feature cards one after another. With reduced motion all of it stands still. Without JavaScript every section is visible, and the answers of the FAQ still open, because they are native disclosures.
 
 ## Deployment
 

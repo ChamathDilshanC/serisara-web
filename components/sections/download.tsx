@@ -1,59 +1,69 @@
 /**
  * @file download.tsx
- * @description Where the app will be. There is no store listing yet, so this says so
- *   instead of linking to one; it collects no addresses.
+ * @description Where the app will be, on a night sky. There is no store listing yet, so this
+ *   says so instead of linking to one; it collects no addresses.
  * @author ChamathDilshanC
  * @created 2026-12-22
  * @lastModified 2026-12-22
  * @module components/sections
  */
-import { Smartphone } from "lucide-react";
-
-import { Mark } from "@/components/brand/logo";
-
-const STORES = [
-  { name: "App Store", platform: "iPhone" },
-  { name: "Google Play", platform: "Android" },
-];
+const STORES = ["App Store", "Google Play"];
 
 export function Download() {
   return (
-    <section id="download" aria-labelledby="download-title" className="bg-white pb-24 sm:pb-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div
-          data-reveal
-          className="relative isolate overflow-hidden rounded-[2.5rem] bg-ink px-7 py-16 text-white sm:px-14 sm:py-20"
-        >
-          <Mark
-            label=""
-            className="absolute -right-16 -bottom-24 -z-10 size-[26rem] text-ink-soft sm:-right-8"
-          />
-          <p className="inline-flex items-center gap-2 text-sm text-white/80">
-            <span aria-hidden className="size-2 rounded-full bg-stop" />
-            Coming soon
-          </p>
-          <h2 id="download-title" className="mt-4 max-w-xl text-4xl tracking-tight sm:text-5xl">
-            Your next trip starts here
+    <section
+      id="download"
+      aria-labelledby="download-title"
+      className="mx-auto max-w-[75rem] px-[clamp(1.25rem,5vw,3rem)] pt-16 pb-20"
+    >
+      <div
+        data-reveal
+        className="relative isolate overflow-hidden rounded-band bg-[linear-gradient(160deg,#0a1330_0%,#18285a_55%,#2e3f7a_100%)] p-[clamp(2rem,6vw,4rem)] text-white"
+      >
+        <NightSky />
+        <div className="max-w-[38.75rem]">
+          <h2 id="download-title" className="text-[clamp(1.875rem,4vw,2.875rem)] leading-[1.12]">
+            Coming to the App Store and Google Play.
           </h2>
-          <p className="mt-4 max-w-lg text-lg text-white/80">
-            Serisara is being tested now. It will come to iPhone and Android.
+          <p className="mt-4 text-lg leading-relaxed text-pretty text-night-text">
+            Serisara is being tested now. This page will say when you can download it.
           </p>
-          <ul className="mt-10 flex flex-wrap gap-3">
-            {STORES.map(({ name, platform }) => (
+          <ul className="mt-7 flex flex-wrap gap-3">
+            {STORES.map((store) => (
               <li
-                key={name}
-                className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-5 py-3"
+                key={store}
+                className="glass-dark inline-flex h-13 items-center rounded-full px-6 font-semibold"
               >
-                <Smartphone aria-hidden className="size-6" />
-                <span className="leading-tight">
-                  <span className="block text-xs text-white/70">Soon on {platform}</span>
-                  <span className="block font-medium">{name}</span>
-                </span>
+                {store} · soon
               </li>
             ))}
           </ul>
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * A few stars and the moon. Narrow screens leave them out: there the stars land beside the
+ * heading and read as stray full stops.
+ */
+function NightSky() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 400 200"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 -z-10 hidden size-full opacity-80 sm:block"
+    >
+      <g fill="#ffffff">
+        <circle cx="40" cy="40" r="1.4" />
+        <circle cx="120" cy="22" r="1" />
+        <circle cx="300" cy="30" r="1.6" />
+        <circle cx="360" cy="90" r="1" />
+        <circle cx="220" cy="60" r="1.2" />
+      </g>
+      <path d="M330 34a26 26 0 1 0 18 42 22 22 0 0 1-18-42Z" fill="#e6ecff" opacity="0.9" />
+    </svg>
   );
 }

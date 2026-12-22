@@ -12,7 +12,6 @@ import { Faq } from "@/components/sections/faq";
 import { Features } from "@/components/sections/features";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
-import { ScreensSection } from "@/components/sections/screens-section";
 import { RevealObserver } from "@/components/site/reveal-observer";
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
       <Hero />
       <Features />
       <HowItWorks />
-      <ScreensSection />
       <Faq />
       <Download />
       <RevealObserver />

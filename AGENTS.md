@@ -20,16 +20,16 @@ Rules for working in `serisara-web`, the product website. The canonical policy i
 
 ## Boundaries
 
-| Path                   | Responsibility                                          | Must not                                                        |
-| ---------------------- | ------------------------------------------------------- | --------------------------------------------------------------- |
-| `app/`                 | Routes, metadata, fonts, global styles                  | Hold page content beyond composing sections                     |
-| `components/sections/` | The sections of the home page and their texts           | Fetch data                                                      |
-| `components/site/`     | Header, footer, phone frame, carousel, reveal on scroll | Know about one section's content                                |
-| `components/brand/`    | The logo as inline SVG                                  | Redraw it: the shapes come from `brand/` of the main repository |
-| `components/legal/`    | The legal pages                                         | Change legal wording                                            |
-| `components/ui/`       | shadcn/ui components                                    | Be edited without need; regenerate with the shadcn CLI          |
-| `content/legal.json`   | Copy of the backend's legal texts                       | Be edited by hand: run `npm run legal:sync`                     |
-| `assets/screens/`      | Screenshots of the app                                  | Show real people's data                                         |
+| Path                   | Responsibility                                | Must not                                                        |
+| ---------------------- | --------------------------------------------- | --------------------------------------------------------------- |
+| `app/`                 | Routes, metadata, fonts, global styles        | Hold page content beyond composing sections                     |
+| `components/sections/` | The sections of the home page and their texts | Fetch data                                                      |
+| `components/site/`     | Header, footer, phone frame, reveal on scroll | Know about one section's content                                |
+| `components/brand/`    | The logo as inline SVG                        | Redraw it: the shapes come from `brand/` of the main repository |
+| `components/legal/`    | The legal pages                               | Change legal wording                                            |
+| `components/ui/`       | shadcn/ui components                          | Be edited without need; regenerate with the shadcn CLI          |
+| `content/legal.json`   | Copy of the backend's legal texts             | Be edited by hand: run `npm run legal:sync`                     |
+| `assets/screens/`      | Screenshots of the app                        | Show real people's data                                         |
 
 ## Rules
 
@@ -37,7 +37,7 @@ Rules for working in `serisara-web`, the product website. The canonical policy i
 - Every claim about the app matches what the app does today. Check the status table of the app's README before writing one.
 - Keep the credits of OpenStreetMap, Geoapify and MET Norway in the footer.
 - The legal texts are edited in the backend only. A draft keeps its note and stays out of search engines.
-- `app/fonts/company.woff2` is under the maintainer's commercial licence. This repository stays private; never copy the font elsewhere.
+- Fonts come from Google Fonts through `next/font/google` (Inter, Montserrat, Noto Sans Sinhala, Noto Sans Tamil), all under the SIL Open Font License. Load only the weights the pages use.
 - Motion respects `prefers-reduced-motion`, and every page is complete without JavaScript.
 - Colour contrast meets WCAG AA. The stop red (#E5383B) is for dots and accents, never for text.
 - Claim a visual check only for a browser and size it was really done in.

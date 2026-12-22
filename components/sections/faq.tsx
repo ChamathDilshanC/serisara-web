@@ -1,7 +1,8 @@
 /**
  * @file faq.tsx
- * @description Questions people ask before they install the app. The answers follow the
- *   privacy policy and the terms of use; change them together.
+ * @description Questions people ask before they install the app, as native disclosures that
+ *   open without JavaScript and with the browser's search. The answers follow the privacy
+ *   policy and the terms of use; change them together.
  * @author ChamathDilshanC
  * @created 2026-12-22
  * @lastModified 2026-12-22
@@ -9,13 +10,7 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Plus } from "lucide-react";
 
 const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
@@ -39,7 +34,10 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
       <>
         Serisara asks for it only after you tap “Use my location”, and rounds it on your phone to
         about 100 metres before it is used. You can always pick a town instead. The{" "}
-        <Link href="/privacy" className="underline underline-offset-4">
+        <Link
+          href="/privacy"
+          className="text-action underline decoration-action/40 underline-offset-4 hover:decoration-action"
+        >
           privacy policy
         </Link>{" "}
         has the details.
@@ -65,30 +63,30 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-white py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
-        <div data-reveal>
-          <p className="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-            FAQ
-          </p>
-          <h2 id="faq-title" className="mt-3 text-4xl tracking-tight sm:text-5xl">
-            Good to know
-          </h2>
-        </div>
-        <div data-reveal>
-          <Accordion className="border-t border-border">
-            {QUESTIONS.map((item) => (
-              <AccordionItem key={item.question} className="border-b border-border">
-                <AccordionTrigger className="py-5 font-sans text-base font-medium hover:no-underline sm:text-lg">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-base text-muted-foreground">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="mx-auto flex max-w-[75rem] flex-wrap gap-10 px-[clamp(1.25rem,5vw,3rem)] pt-20 pb-10"
+    >
+      <div data-reveal className="flex-[1_1_17.5rem]">
+        <p className="eyebrow">Questions</p>
+        <h2 id="faq-title" className="section-title">
+          Good to know
+        </h2>
+      </div>
+      <div data-reveal className="min-w-0 flex-[999_1_35rem]">
+        {QUESTIONS.map((item, index) => (
+          <details key={item.question} open={index === 0} className="group border-b border-line">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <Plus
+                aria-hidden
+                className="size-5.5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+              />
+            </summary>
+            <p className="mb-5 leading-relaxed text-body">{item.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

@@ -5,12 +5,11 @@
  *   bar, so the frame adds one above them.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/site
  */
+import Box from "@mui/material/Box";
 import Image, { type StaticImageData } from "next/image";
-
-import { cn } from "@/lib/utils";
 
 export interface PhoneProps {
   screen: StaticImageData;
@@ -24,10 +23,9 @@ export interface PhoneProps {
   sizes: string;
   /** Load the picture at once, for the first screen of the page. */
   preload?: boolean;
-  className?: string;
 }
 
-/** A phone with a screenshot. Its width comes from `className`; the height follows. */
+/** A phone with a screenshot. It fills the width of its parent; the height follows. */
 export function Phone({
   screen,
   alt,
@@ -35,40 +33,97 @@ export function Phone({
   isStatusBarLight = false,
   sizes,
   preload = false,
-  className,
 }: PhoneProps) {
-  const icons = isStatusBarLight ? "text-white" : "text-black";
   return (
-    <div
-      className={cn(
-        "relative rounded-[13.5%/6.2%] bg-ink p-[3.2%] shadow-[0_30px_60px_rgb(28_58_92/0.28)]",
-        className,
-      )}
+    <Box
+      sx={{
+        position: "relative",
+        borderRadius: "13.5% / 6.2%",
+        bgcolor: "#1A1B20",
+        p: "3.2%",
+        boxShadow: "0 24px 48px rgb(26 27 32 / 0.22)",
+      }}
     >
-      <div
-        className="relative overflow-hidden rounded-[10.5%/4.9%]"
-        style={{ backgroundColor: statusBar }}
+      <Box
+        sx={{
+          position: "relative",
+          overflow: "hidden",
+          borderRadius: "10.5% / 4.9%",
+          bgcolor: statusBar,
+        }}
       >
         {/* 47 of the 899 points of the screen are the status bar. */}
-        <div aria-hidden className={cn("relative h-0 pb-[12%]", icons)}>
-          <span className="absolute top-[38%] left-[9%] text-[clamp(6px,3.4cqw,13px)] font-semibold tracking-tight">
+        <Box
+          aria-hidden
+          sx={{
+            position: "relative",
+            height: 0,
+            pb: "12%",
+            color: isStatusBarLight ? "#FFFFFF" : "#000000",
+          }}
+        >
+          <Box
+            component="span"
+            sx={{
+              position: "absolute",
+              top: "38%",
+              left: "9%",
+              fontSize: "clamp(6px, 3.4cqw, 13px)",
+              fontWeight: 600,
+              letterSpacing: "-0.01em",
+            }}
+          >
             08:30
-          </span>
-          <span className="absolute top-[30%] left-1/2 h-[42%] w-[31%] -translate-x-1/2 rounded-full bg-black" />
-          <span className="absolute top-[42%] right-[9%] h-[22%] w-[7%] rounded-[3px] border border-current/70 p-px">
-            <span className="block h-full w-[78%] rounded-[1.5px] bg-current" />
-          </span>
-        </div>
+          </Box>
+          <Box
+            component="span"
+            sx={{
+              position: "absolute",
+              top: "30%",
+              left: "50%",
+              height: "42%",
+              width: "31%",
+              translate: "-50% 0",
+              borderRadius: 999,
+              bgcolor: "#000000",
+            }}
+          />
+          <Box
+            component="span"
+            sx={{
+              position: "absolute",
+              top: "42%",
+              right: "9%",
+              height: "22%",
+              width: "7%",
+              border: "1px solid currentColor",
+              borderRadius: "3px",
+              p: "1px",
+              opacity: 0.8,
+            }}
+          >
+            <Box
+              component="span"
+              sx={{
+                display: "block",
+                height: "100%",
+                width: "78%",
+                borderRadius: "1.5px",
+                bgcolor: "currentColor",
+              }}
+            />
+          </Box>
+        </Box>
         <Image
           src={screen}
           alt={alt}
           sizes={sizes}
           preload={preload}
           loading={preload ? "eager" : "lazy"}
-          className="block h-auto w-full"
+          style={{ display: "block", width: "100%", height: "auto" }}
           draggable={false}
         />
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }

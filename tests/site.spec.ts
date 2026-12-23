@@ -4,7 +4,7 @@
  *   accessibility with axe, security headers and the files for search engines.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module tests
  */
 import AxeBuilder from "@axe-core/playwright";
@@ -106,14 +106,16 @@ test.describe("home page", () => {
     }
   });
 
-  test("draws Sinhala and Tamil with Noto and headings with Montserrat", async ({ page }) => {
+  test("draws Sinhala and Tamil with Noto and headings with Plus Jakarta Sans", async ({
+    page,
+  }) => {
     await page.goto("/");
     const family = (selector: string) =>
       page
         .locator(selector)
         .first()
         .evaluate((element) => getComputedStyle(element).fontFamily);
-    expect(await family("h1")).toMatch(/^"?Montserrat/);
+    expect(await family("h1")).toMatch(/^"?Plus Jakarta Sans/);
     expect(await family("body")).toMatch(/^"?Inter/);
     expect(await family('li[lang="si"]')).toContain("Noto Sans Sinhala");
     expect(await family('li[lang="ta"]')).toContain("Noto Sans Tamil");
@@ -123,7 +125,7 @@ test.describe("home page", () => {
     );
     expect(loaded.join(",")).toMatch(/Noto Sans Sinhala/);
     expect(loaded.join(",")).toMatch(/Noto Sans Tamil/);
-    expect(loaded.join(",")).not.toMatch(/Company/i);
+    expect(loaded.join(",")).not.toMatch(/Company|Montserrat/i);
   });
 
   test("stands still with reduced motion", async ({ page }) => {

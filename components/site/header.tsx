@@ -1,16 +1,20 @@
 /**
  * @file header.tsx
- * @description The bar at the top of every page: the logo, links to the sections of the
- *   home page and a skip link for keyboard users. It lies over the top of the page, so the
- *   sky of the hero runs behind it.
+ * @description The top app bar of every page: the logo, links to the sections of the home
+ *   page, the main action and a skip link for keyboard users. It lies over the top of the
+ *   page, so the tonal surface of the hero runs behind it.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/site
  */
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import NextLink from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { md } from "@/theme/scheme";
 
 const SECTIONS = [
   { href: "/#features", label: "Features" },
@@ -21,39 +25,53 @@ const SECTIONS = [
 export function Header() {
   return (
     <>
-      <a
-        href="#main"
-        className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-full bg-white px-4 py-3 text-sm font-medium text-ink shadow-lg focus:translate-y-0"
-      >
+      <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="absolute inset-x-0 top-0 z-50">
-        <div className="mx-auto flex h-20 max-w-[75rem] items-center justify-between gap-4 px-[clamp(1.25rem,5vw,3rem)]">
-          <Link href="/" className="-m-2 p-2" aria-label="Serisara, home">
-            <Logo label="" className="h-7 w-auto text-ink" />
-          </Link>
-          <nav aria-label="Main" className="flex items-center gap-7">
-            <ul className="hidden items-center gap-7 md:flex">
+      <Box component="header" sx={{ position: "absolute", insetInline: 0, top: 0, zIndex: 1100 }}>
+        <Container
+          maxWidth="lg"
+          sx={{
+            display: "flex",
+            height: 80,
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 2,
+          }}
+        >
+          <NextLink
+            href="/"
+            aria-label="Serisara, home"
+            style={{ display: "inline-flex", padding: 8, margin: -8, color: md("onSurface") }}
+          >
+            <Logo label="" style={{ height: 28, width: "auto" }} />
+          </NextLink>
+          <Box component="nav" aria-label="Main" sx={{ display: "flex", alignItems: "center" }}>
+            <Box
+              component="ul"
+              sx={{
+                display: { xs: "none", md: "flex" },
+                gap: 0.5,
+                listStyle: "none",
+                m: 0,
+                mr: 1.5,
+                p: 0,
+              }}
+            >
               {SECTIONS.map((section) => (
                 <li key={section.href}>
-                  <Link
-                    href={section.href}
-                    className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-nav transition-colors hover:text-action"
-                  >
+                  <Button href={section.href} sx={{ color: md("onSurfaceVariant"), px: 2 }}>
                     {section.label}
-                  </Link>
+                  </Button>
                 </li>
               ))}
-            </ul>
-            <Link
-              href="/#download"
-              className="inline-flex h-11 items-center rounded-full bg-ink px-[1.125rem] text-[0.9375rem] font-semibold text-white transition-transform hover:scale-[1.03] motion-reduce:transition-none"
-            >
+            </Box>
+            <Button href="/#download" variant="contained">
               Get the app
-            </Link>
-          </nav>
-        </div>
-      </header>
+            </Button>
+          </Box>
+        </Container>
+      </Box>
     </>
   );
 }

@@ -1,18 +1,19 @@
 /**
  * @file layout.tsx
- * @description The frame of every page: fonts, metadata for search engines and social
- *   networks, the header and the footer.
+ * @description The frame of every page: fonts, the MUI theme, metadata for search engines
+ *   and social networks, the header and the footer.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app
  */
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
+import { Inter, Noto_Sans_Sinhala, Noto_Sans_Tamil, Plus_Jakarta_Sans } from "next/font/google";
 
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+import { Providers } from "@/theme/providers";
 import "./globals.css";
 
 // Only the weights the pages use. All four fonts are under the SIL Open Font License and
@@ -23,10 +24,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const montserrat = Montserrat({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700"],
-  variable: "--font-montserrat",
+  variable: "--font-jakarta",
 });
 
 // Sinhala and Tamil appear on the legal pages and in a few words of the home page, so they
@@ -45,7 +46,7 @@ const notoTamil = Noto_Sans_Tamil({
   preload: false,
 });
 
-const FONT_VARIABLES = [inter, montserrat, notoSinhala, notoTamil]
+const FONT_VARIABLES = [inter, jakarta, notoSinhala, notoTamil]
   .map((font) => font.variable)
   .join(" ");
 
@@ -70,17 +71,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#CFE3F7",
+  themeColor: "#F9F9FF",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={FONT_VARIABLES}>
-      <body className="flex min-h-dvh flex-col">
-        <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
+      <body>
+        <Providers>
+          <Header />
+          <div className="page">{children}</div>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

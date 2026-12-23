@@ -4,11 +4,12 @@
  *   languages and a visible note while the text is a draft.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/legal
  */
 import type { Metadata } from "next";
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import { notFound } from "next/navigation";
 
 import {
@@ -19,7 +20,6 @@ import {
   languageFromSegments,
   renderLegal,
 } from "@/lib/legal";
-import { cn } from "@/lib/utils";
 
 /** Parameters of `app/<document>/[[...lang]]`. */
 export interface LegalParams {
@@ -63,25 +63,31 @@ export async function LegalPage({ document, params }: LegalParams & { document: 
   const { title, html, isDraft, draftNote } = renderLegal(document, language);
 
   return (
-    <main id="main" className="mx-auto w-full max-w-3xl px-5 pt-28 pb-24 sm:px-8">
-      <nav aria-label="Language" className="mb-10 flex flex-wrap gap-2">
-        {LANGUAGES.map((code) => (
-          <Link
-            key={code}
-            href={pathOf(document, code)}
-            lang={code}
-            aria-current={code === language ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors",
-              code === language
-                ? "border-ink bg-ink text-white"
-                : "border-border hover:border-ink hover:bg-soft",
-            )}
-          >
-            {LANGUAGE_NAMES[code]}
-          </Link>
-        ))}
-      </nav>
+    <Box
+      component="main"
+      id="main"
+      sx={{ mx: "auto", width: "100%", maxWidth: "48rem", px: { xs: 2.5, sm: 4 }, pt: 14, pb: 12 }}
+    >
+      <Box
+        component="nav"
+        aria-label="Language"
+        sx={{ mb: 5, display: "flex", flexWrap: "wrap", gap: 1 }}
+      >
+        {LANGUAGES.map((code) => {
+          const isCurrent = code === language;
+          return (
+            <Button
+              key={code}
+              href={pathOf(document, code)}
+              lang={code}
+              aria-current={isCurrent ? "page" : undefined}
+              variant={isCurrent ? "contained" : "outlined"}
+            >
+              {LANGUAGE_NAMES[code]}
+            </Button>
+          );
+        })}
+      </Box>
       <article lang={language} className="legal">
         {isDraft && (
           <p role="note" className="legal-draft">
@@ -91,6 +97,6 @@ export async function LegalPage({ document, params }: LegalParams & { document: 
         <h1>{title}</h1>
         <div dangerouslySetInnerHTML={{ __html: html }} />
       </article>
-    </main>
+    </Box>
   );
 }

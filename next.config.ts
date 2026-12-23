@@ -1,10 +1,9 @@
 /**
  * @file next.config.ts
- * @description Next.js settings: Cache Components, Tailwind with Turbopack, and the
- *   security headers of every page.
+ * @description Next.js settings: Cache Components and the security headers of every page.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module config
  */
 import type { NextConfig } from "next";
@@ -13,7 +12,7 @@ const isProduction = process.env.NODE_ENV === "production";
 
 /*
  * The pages are prerendered, so a nonce per request is not possible. Next.js needs inline
- * scripts and styles; everything else may only come from this site. The development server
+ * scripts, and MUI's Emotion inline styles; everything else may only come from this site. The development server
  * also needs eval, so the policy applies to production builds only.
  */
 const CONTENT_SECURITY_POLICY = [
@@ -41,14 +40,6 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

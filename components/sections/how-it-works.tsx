@@ -4,12 +4,16 @@
  *   stop in the logo.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/sections
  */
 import type { CSSProperties } from "react";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
 
-import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/sections/section-heading";
+import { md, STOP_RED } from "@/theme/scheme";
 
 const STEPS = [
   {
@@ -32,47 +36,70 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section
+    <Container
+      component="section"
       id="how-it-works"
       aria-labelledby="how-title"
-      className="mx-auto max-w-[75rem] px-[clamp(1.25rem,5vw,3rem)] pt-20 pb-10"
+      maxWidth="lg"
+      sx={{ pt: 10, pb: 5 }}
     >
-      <div data-reveal>
-        <p className="eyebrow">How it works</p>
-        <h2 id="how-title" className="section-title">
-          Four steps to a good day out.
-        </h2>
-      </div>
+      <SectionHeading
+        overline="How it works"
+        title="Four steps to a good day out."
+        id="how-title"
+      />
 
-      <ol className="mt-11 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((step, index) => (
-          <li
-            key={step.title}
-            data-reveal
-            style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
-            className="min-w-0"
-          >
-            {/*
-              Bold at 19 px is large text for WCAG, which needs 3:1. White on the stop red is
-              4.2:1, so the last number keeps enough contrast too.
-            */}
-            <span
-              aria-hidden
-              className={cn(
-                "grid size-10 place-items-center rounded-full text-[1.1875rem] font-bold text-white",
-                index === STEPS.length - 1 ? "bg-stop" : "bg-ink",
-              )}
+      <Box
+        component="ol"
+        sx={{
+          mt: 5.5,
+          mb: 0,
+          p: 0,
+          listStyle: "none",
+          display: "grid",
+          gap: 3.5,
+          gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+        }}
+      >
+        {STEPS.map((step, index) => {
+          const isLast = index === STEPS.length - 1;
+          return (
+            <Box
+              component="li"
+              key={step.title}
+              data-reveal
+              style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
+              sx={{ minWidth: 0 }}
             >
-              {index + 1}
-            </span>
-            <h3 className="mt-4.5 font-sans text-lg font-semibold tracking-normal">
-              <span className="sr-only">Step {index + 1}: </span>
-              {step.title}
-            </h3>
-            <p className="mt-2 leading-relaxed text-body">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+              {/*
+                Bold at 19 px is large text for WCAG, which needs 3:1. White on the stop red
+                is 4.2:1, so the last number keeps enough contrast too.
+              */}
+              <Box
+                aria-hidden
+                sx={{
+                  display: "grid",
+                  placeItems: "center",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 999,
+                  fontSize: "1.1875rem",
+                  fontWeight: 700,
+                  bgcolor: isLast ? STOP_RED : md("primaryContainer"),
+                  color: isLast ? "#FFFFFF" : md("onPrimaryContainer"),
+                }}
+              >
+                {index + 1}
+              </Box>
+              <Typography variant="h4" component="h3" sx={{ mt: 2.25 }}>
+                <span className="visually-hidden">Step {index + 1}: </span>
+                {step.title}
+              </Typography>
+              <Typography sx={{ mt: 1, color: "text.secondary" }}>{step.text}</Typography>
+            </Box>
+          );
+        })}
+      </Box>
+    </Container>
   );
 }

@@ -1,69 +1,104 @@
 /**
  * @file download.tsx
- * @description Where the app will be, on a night sky. There is no store listing yet, so this
- *   says so instead of linking to one; it collects no addresses.
+ * @description Where the app will be, on the inverse surface of Material 3. There is no
+ *   store listing yet, so this says so instead of linking to one; it collects no addresses.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/sections
  */
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
+
+import { ROAD_PATH } from "@/components/brand/logo";
+import { md } from "@/theme/scheme";
+
 const STORES = ["App Store", "Google Play"];
 
 export function Download() {
   return (
-    <section
+    <Container
+      component="section"
       id="download"
       aria-labelledby="download-title"
-      className="mx-auto max-w-[75rem] px-[clamp(1.25rem,5vw,3rem)] pt-16 pb-20"
+      maxWidth="lg"
+      sx={{ pt: 8, pb: 10 }}
     >
-      <div
+      <Box
         data-reveal
-        className="relative isolate overflow-hidden rounded-band bg-[linear-gradient(160deg,#0a1330_0%,#18285a_55%,#2e3f7a_100%)] p-[clamp(2rem,6vw,4rem)] text-white"
+        sx={{
+          position: "relative",
+          isolation: "isolate",
+          overflow: "hidden",
+          borderRadius: 7,
+          bgcolor: md("inverseSurface"),
+          color: md("inverseOnSurface"),
+          p: "clamp(2rem, 6vw, 4rem)",
+        }}
       >
-        <NightSky />
-        <div className="max-w-[38.75rem]">
-          <h2 id="download-title" className="text-[clamp(1.875rem,4vw,2.875rem)] leading-[1.12]">
+        <Box
+          component="svg"
+          aria-hidden
+          viewBox="0 0 100 100"
+          sx={{
+            position: "absolute",
+            right: "-4rem",
+            bottom: "-6rem",
+            zIndex: -1,
+            width: "24rem",
+            height: "24rem",
+            color: md("inversePrimary"),
+            opacity: 0.16,
+            display: { xs: "none", sm: "block" },
+          }}
+        >
+          <path d={ROAD_PATH} fill="currentColor" />
+        </Box>
+        <Box sx={{ maxWidth: "38.75rem" }}>
+          <Typography
+            variant="h2"
+            id="download-title"
+            sx={{ fontSize: "clamp(1.875rem, 4vw, 2.75rem)" }}
+          >
             Coming to the App Store and Google Play.
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-pretty text-night-text">
+          </Typography>
+          <Typography sx={{ mt: 2, fontSize: "1.125rem", textWrap: "pretty", opacity: 0.9 }}>
             Serisara is being tested now. This page will say when you can download it.
-          </p>
-          <ul className="mt-7 flex flex-wrap gap-3">
+          </Typography>
+          <Box
+            component="ul"
+            sx={{
+              mt: 3.5,
+              mb: 0,
+              p: 0,
+              listStyle: "none",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 1.5,
+            }}
+          >
             {STORES.map((store) => (
-              <li
+              <Box
+                component="li"
                 key={store}
-                className="glass-dark inline-flex h-13 items-center rounded-full px-6 font-semibold"
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 52,
+                  px: 3,
+                  borderRadius: 999,
+                  border: 1,
+                  borderColor: "rgb(255 255 255 / 0.28)",
+                  fontWeight: 600,
+                }}
               >
                 {store} · soon
-              </li>
+              </Box>
             ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
- * A few stars and the moon. Narrow screens leave them out: there the stars land beside the
- * heading and read as stray full stops.
- */
-function NightSky() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 400 200"
-      preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 -z-10 hidden size-full opacity-80 sm:block"
-    >
-      <g fill="#ffffff">
-        <circle cx="40" cy="40" r="1.4" />
-        <circle cx="120" cy="22" r="1" />
-        <circle cx="300" cy="30" r="1.6" />
-        <circle cx="360" cy="90" r="1" />
-        <circle cx="220" cy="60" r="1.2" />
-      </g>
-      <path d="M330 34a26 26 0 1 0 18 42 22 22 0 0 1-18-42Z" fill="#e6ecff" opacity="0.9" />
-    </svg>
+          </Box>
+        </Box>
+      </Box>
+    </Container>
   );
 }

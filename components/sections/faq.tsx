@@ -1,16 +1,22 @@
 /**
  * @file faq.tsx
- * @description Questions people ask before they install the app, as native disclosures that
- *   open without JavaScript and with the browser's search. The answers follow the privacy
- *   policy and the terms of use; change them together.
+ * @description Questions people ask before they install the app. They stay native
+ *   disclosures instead of MUI accordions, because those need JavaScript to open and every
+ *   page must work without it; the browser's find bar opens them too. The answers follow
+ *   the privacy policy and the terms of use; change them together.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/sections
  */
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { Plus } from "lucide-react";
+import Add from "@mui/icons-material/Add";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
+
+import { SectionHeading } from "@/components/sections/section-heading";
 
 const QUESTIONS: { question: string; answer: ReactNode }[] = [
   {
@@ -34,10 +40,7 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
       <>
         Serisara asks for it only after you tap “Use my location”, and rounds it on your phone to
         about 100 metres before it is used. You can always pick a town instead. The{" "}
-        <Link
-          href="/privacy"
-          className="text-action underline decoration-action/40 underline-offset-4 hover:decoration-action"
-        >
+        <Link href="/privacy" underline="always">
           privacy policy
         </Link>{" "}
         has the details.
@@ -63,31 +66,27 @@ const QUESTIONS: { question: string; answer: ReactNode }[] = [
 
 export function Faq() {
   return (
-    <section
+    <Container
+      component="section"
       id="faq"
       aria-labelledby="faq-title"
-      className="mx-auto flex max-w-[75rem] flex-wrap gap-10 px-[clamp(1.25rem,5vw,3rem)] pt-20 pb-10"
+      maxWidth="lg"
+      sx={{ display: "flex", flexWrap: "wrap", gap: 5, pt: 10, pb: 5 }}
     >
-      <div data-reveal className="flex-[1_1_17.5rem]">
-        <p className="eyebrow">Questions</p>
-        <h2 id="faq-title" className="section-title">
-          Good to know
-        </h2>
-      </div>
-      <div data-reveal className="min-w-0 flex-[999_1_35rem]">
+      <Box sx={{ flex: "1 1 17.5rem" }}>
+        <SectionHeading overline="Questions" title="Good to know" id="faq-title" />
+      </Box>
+      <Box data-reveal sx={{ minWidth: 0, flex: "999 1 35rem" }}>
         {QUESTIONS.map((item, index) => (
-          <details key={item.question} open={index === 0} className="group border-b border-line">
-            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          <details key={item.question} open={index === 0} className="faq-item">
+            <summary>
               {item.question}
-              <Plus
-                aria-hidden
-                className="size-5.5 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
-              />
+              <Add aria-hidden className="faq-icon" />
             </summary>
-            <p className="mb-5 leading-relaxed text-body">{item.answer}</p>
+            <Typography sx={{ mb: 2.5, color: "text.secondary" }}>{item.answer}</Typography>
           </details>
         ))}
-      </div>
-    </section>
+      </Box>
+    </Container>
   );
 }

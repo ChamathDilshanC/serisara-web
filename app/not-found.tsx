@@ -3,13 +3,16 @@
  * @description The page for an address that does not exist: a road that ends.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app
  */
 import type { Metadata } from "next";
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 
 import { Mark } from "@/components/brand/logo";
+import { md } from "@/theme/scheme";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -18,22 +21,34 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main
+    <Box
+      component="main"
       id="main"
-      className="flex min-h-[80dvh] flex-col items-center justify-center bg-[linear-gradient(180deg,var(--sky-top)_0%,var(--sky)_45%,#ffffff_100%)] px-5 pt-20 text-center"
+      sx={{
+        display: "flex",
+        minHeight: "80dvh",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        bgcolor: md("surfaceContainerLow"),
+        px: 2.5,
+        pt: 10,
+        textAlign: "center",
+      }}
     >
-      <Mark label="" className="size-24 text-ink" />
-      <p className="eyebrow mt-8">404</p>
-      <h1 className="mt-3 text-4xl sm:text-5xl">This road ends here</h1>
-      <p className="mt-4 max-w-md text-body">
+      <Mark label="" style={{ width: 96, height: 96, color: md("onSurface") }} />
+      <Typography variant="overline" component="p" sx={{ mt: 4 }}>
+        404
+      </Typography>
+      <Typography variant="h1" sx={{ mt: 1.5, fontSize: "clamp(2.25rem, 5vw, 3rem)" }}>
+        This road ends here
+      </Typography>
+      <Typography sx={{ mt: 2, maxWidth: "28rem", color: "text.secondary" }}>
         The page you are looking for does not exist, or it has moved.
-      </p>
-      <Link
-        href="/"
-        className="mt-10 inline-flex h-13 items-center rounded-full bg-ink px-6 font-semibold text-white transition-transform hover:scale-[1.03] motion-reduce:transition-none"
-      >
+      </Typography>
+      <Button href="/" variant="contained" size="large" sx={{ mt: 5 }}>
         Back to the start
-      </Link>
-    </main>
+      </Button>
+    </Box>
   );
 }

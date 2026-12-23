@@ -2,7 +2,7 @@
 
 Product website of Serisara, a Sri Lankan travel guide and multi-stop trip planner: what the app does, how it works, answers to common questions, and the terms of use and privacy policy.
 
-**Stack:** Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, shadcn/ui on Base UI. Every page is prerendered; the site has no server code, database or API of its own.
+**Stack:** Next.js 16 (App Router, Cache Components), TypeScript, MUI (Material UI) 9 with Emotion, themed in the style of Material 3. Every page is prerendered; the site has no server code, database or API of its own.
 
 ## Status
 
@@ -33,18 +33,16 @@ No environment variable is needed. [.env.example](.env.example) lists the option
 | Path                   | Content                                                                                       |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
 | `app/`                 | Routes, metadata files (icons, social image, sitemap, robots, manifest), fonts, global styles |
+| `theme/`               | Material 3 colour roles, the MUI theme and its provider                                       |
 | `components/sections/` | The sections of the home page with their texts                                                |
 | `components/site/`     | Header, footer, phone frame, reveal on scroll                                                 |
 | `components/brand/`    | The logo and its mark as inline SVG                                                           |
 | `components/legal/`    | The page of a legal text                                                                      |
-| `components/ui/`       | shadcn/ui components (button)                                                                 |
 | `content/legal.json`   | Copy of the backend's legal texts, made by a script                                           |
 | `assets/screens/`      | Screenshots of the app                                                                        |
-| `lib/`                 | Site facts, rendering of the legal texts, the `cn` helper                                     |
+| `lib/`                 | Site facts, rendering of the legal texts                                                      |
 | `scripts/`             | `sync-legal.mjs`                                                                              |
 | `tests/`               | End-to-end tests with Playwright and axe                                                      |
-
-**Why `components/ui`:** the shadcn CLI copies its components into the folder named under `aliases.ui` in [components.json](components.json), and other components import them from `@/components/ui`. Keeping that default means `npx shadcn add <name>` works without changes, and it separates generated building blocks from the site's own components, which live beside it in `components/site`, `components/sections`, `components/brand` and `components/legal`.
 
 ## Legal texts
 
@@ -61,13 +59,17 @@ The link to delete an account points to the API, which serves that page.
 
 ## Screenshots
 
-They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode, on 2026-12-22 after the redesign of the app. The hero shows the home screen, the weather and a route. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
+They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode, on 2026-12-22 after the redesign of the app. They still show the glass design and must be retaken once the app has its Material 3 look. The hero shows the home screen, the weather and a route. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
 
 ## Design
 
-Colours, logo and type follow `docs/BRAND.md` of the main repository and the approved redesign of 2026-12-22: a light day sky behind the hero, frosted glass, a blue sky card for the weather and a night sky for the download band. Headings use Montserrat (600 and 700), the rest Inter (400 to 700). Both have Latin letters only, so Noto Sans Sinhala and Noto Sans Tamil draw Sinhala and Tamil. All four are under the SIL Open Font License; `next/font` downloads them at build time and the site serves them itself, so no request goes to Google. The two Noto fonts are not preloaded; they load only where such text appears.
+Material 3, chosen by the owner on 2026-12-23 in place of the frosted glass of 2026-12-22. The site is built with MUI; [theme/theme.ts](theme/theme.ts) sets the type scale, the shapes (pill buttons without capitals, cards of 16 and bands of 28 pixels) and flat, tonal surfaces instead of shadows. The colour roles in [theme/scheme.ts](theme/scheme.ts) were made from the brand blue #1E5FBF with Google's material-color-utilities and are the same as in the app; the theme also puts them on `:root` as `--md-*` variables. The stop red #E5383B stays for dots and the last step, never for text.
 
-Motion: the hero rises in, its middle phone lifts and settles once (4.8 seconds, under the five seconds after which WCAG 2.2.2 asks for a pause button), and sections fade and slide in on scroll, the feature cards one after another. With reduced motion all of it stands still. Without JavaScript every section is visible, and the answers of the FAQ still open, because they are native disclosures.
+Headings use Plus Jakarta Sans (600 and 700), the rest Inter (400 to 700). Both have Latin letters only, so Noto Sans Sinhala and Noto Sans Tamil draw Sinhala and Tamil. All four are under the SIL Open Font License; `next/font` downloads them at build time and the site serves them itself, so no request goes to Google. The two Noto fonts are not preloaded; they load only where such text appears. The wordmark of the logo stays in Montserrat outlines.
+
+MUI's styles are collected while the pages are prerendered (`AppRouterCacheProvider`), so every page arrives styled and is complete without JavaScript. They sit in `@layer mui`, so [app/globals.css](app/globals.css) can add what the theme does not cover: focus rings, motion and the legal texts. The FAQ stays native disclosures instead of MUI accordions, because those need JavaScript to open.
+
+Motion: the hero rises in and sections fade and slide in on scroll, the feature cards one after another. With reduced motion all of it stands still.
 
 ## Deployment
 

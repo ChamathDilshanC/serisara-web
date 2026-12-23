@@ -4,78 +4,98 @@
  *   ask for (OpenStreetMap, Geoapify, MET Norway).
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/site
  */
-import Link from "next/link";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Link from "@mui/material/Link";
+import Typography from "@mui/material/Typography";
+import NextLink from "next/link";
 
 import { Logo } from "@/components/brand/logo";
 import { API_ORIGIN } from "@/lib/site";
+import { md } from "@/theme/scheme";
 
-const linkClass =
-  "underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-action hover:decoration-action";
+const CREDIT_LINK = { color: "inherit", underline: "always" } as const;
 
-const navLinkClass =
-  "inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-nav transition-colors hover:text-action";
+const LEGAL_LINKS = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: `${API_ORIGIN}/account/delete`, label: "Delete your account" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[75rem] flex-wrap items-start justify-between gap-6 px-[clamp(1.25rem,5vw,3rem)] pt-9 pb-10">
-        <div className="flex-[1_1_18.75rem]">
-          <Link href="/" className="-m-2 inline-flex p-2" aria-label="Serisara, home">
-            <Logo label="" className="h-6 w-auto text-ink" />
-          </Link>
-          <p className="mt-3.5 max-w-[27.5rem] text-sm leading-relaxed text-muted-foreground">
+    <Box component="footer" sx={{ bgcolor: md("surfaceContainerLow"), mt: 4 }}>
+      <Container
+        maxWidth="lg"
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: 3,
+          pt: 5,
+          pb: 4,
+        }}
+      >
+        <Box sx={{ flex: "1 1 18.75rem" }}>
+          <NextLink
+            href="/"
+            aria-label="Serisara, home"
+            style={{ display: "inline-flex", padding: 8, margin: -8, color: md("onSurface") }}
+          >
+            <Logo label="" style={{ height: 24, width: "auto" }} />
+          </NextLink>
+          <Typography variant="body2" sx={{ mt: 2, maxWidth: "27.5rem", color: "text.secondary" }}>
             Map data{" "}
-            <a href="https://www.openstreetmap.org/copyright" className={linkClass}>
+            <Link href="https://www.openstreetmap.org/copyright" {...CREDIT_LINK}>
               © OpenStreetMap contributors
-            </a>
+            </Link>
             . Places and routes{" "}
-            <a href="https://www.geoapify.com/" className={linkClass}>
+            <Link href="https://www.geoapify.com/" {...CREDIT_LINK}>
               Powered by Geoapify
-            </a>
+            </Link>
             . Weather from{" "}
-            <a href="https://www.met.no/en" className={linkClass}>
+            <Link href="https://www.met.no/en" {...CREDIT_LINK}>
               MET Norway
-            </a>
+            </Link>
             , under{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" className={linkClass}>
+            <Link href="https://creativecommons.org/licenses/by/4.0/" {...CREDIT_LINK}>
               CC BY 4.0
-            </a>
+            </Link>
             .
-          </p>
-        </div>
+          </Typography>
+        </Box>
 
         <nav aria-label="Legal">
-          <ul className="flex flex-wrap gap-x-6">
-            <li>
-              <Link href="/privacy" className={navLinkClass}>
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className={navLinkClass}>
-                Terms of Use
-              </Link>
-            </li>
-            <li>
-              <a href={`${API_ORIGIN}/account/delete`} className={navLinkClass}>
-                Delete your account
-              </a>
-            </li>
-          </ul>
+          <Box
+            component="ul"
+            sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, listStyle: "none", m: -1, p: 0 }}
+          >
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.href}>
+                <Button href={link.href} sx={{ color: md("onSurfaceVariant") }}>
+                  {link.label}
+                </Button>
+              </li>
+            ))}
+          </Box>
         </nav>
-      </div>
-      <div className="border-t border-line">
-        <div className="mx-auto max-w-[75rem] space-y-1 px-[clamp(1.25rem,5vw,3rem)] py-6 text-xs leading-relaxed text-muted-foreground">
-          <p>The screens show a test version of the app with sample data.</p>
-          <p>
+      </Container>
+      <Box sx={{ borderTop: 1, borderColor: "divider" }}>
+        <Container maxWidth="lg" sx={{ py: 3 }}>
+          <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.8125rem" }}>
+            The screens show a test version of the app with sample data.
+          </Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.8125rem" }}>
             Google Maps and Google Play are trademarks of Google LLC. Waze is a trademark of Waze
             Mobile Ltd. App Store is a service mark of Apple Inc.
-          </p>
-        </div>
-      </div>
-    </footer>
+          </Typography>
+        </Container>
+      </Box>
+    </Box>
   );
 }

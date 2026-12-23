@@ -30,6 +30,12 @@ const heading = {
   textWrap: "balance",
 } as const;
 
+/**
+ * Blue text. `primary` (#1D6FF4) fills buttons; as text it reaches 4.5:1 only on white, and the
+ * bands of the page are tinted. The deep brand blue keeps at least 5.2:1 on every container.
+ */
+const BLUE_TEXT = scheme.onPrimaryContainer;
+
 export const theme = createTheme({
   cssVariables: true,
   palette: {
@@ -74,7 +80,7 @@ export const theme = createTheme({
       fontSize: "0.8125rem",
       letterSpacing: "0.08em",
       lineHeight: 1.5,
-      color: scheme.primary,
+      color: BLUE_TEXT,
     },
   },
   components: {
@@ -91,12 +97,13 @@ export const theme = createTheme({
           fontSize: "0.9375rem",
         },
         sizeLarge: { minHeight: 52, paddingInline: 28, fontSize: "1rem" },
-        outlined: { borderColor: scheme.outline },
+        outlined: { borderColor: scheme.outline, color: BLUE_TEXT },
+        text: { color: BLUE_TEXT },
       },
     },
     MuiLink: {
       defaultProps: { component: NextLink, underline: "hover" },
-      styleOverrides: { root: { textUnderlineOffset: "0.25em" } },
+      styleOverrides: { root: { textUnderlineOffset: "0.25em", color: BLUE_TEXT } },
     },
     MuiCard: {
       defaultProps: { elevation: 0 },

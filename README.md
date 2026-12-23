@@ -59,11 +59,11 @@ The link to delete an account points to the API, which serves that page.
 
 ## Screenshots
 
-They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode, on 2026-12-22 after the redesign of the app. They still show the glass design and must be retaken once the app has its Material 3 look. The hero shows the home screen, the weather and a route. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
+They show a test version of the app with sample data, taken in a browser at the size of an iPhone (393 by 852 points, at 3×), in mock mode, on 2026-12-23 after the app took the brand palette and its morphing place cards. The hero shows the home screen, the weather and a route. Replace them with pictures of a real build when one exists, and keep the alternative texts in [components/sections/screens.ts](components/sections/screens.ts) accurate.
 
 ## Design
 
-Material 3, chosen by the owner on 2026-12-23 in place of the frosted glass of 2026-12-22. The site is built with MUI; [theme/theme.ts](theme/theme.ts) sets the type scale, the shapes (pill buttons without capitals, cards of 16 and bands of 28 pixels) and flat, tonal surfaces instead of shadows. The colour roles in [theme/scheme.ts](theme/scheme.ts) were made from the brand blue #1E5FBF with Google's material-color-utilities and are the same as in the app; the theme also puts them on `:root` as `--md-*` variables. The stop red #E5383B stays for dots and the last step, never for text.
+Material 3, chosen by the owner on 2026-12-23 in place of the frosted glass of 2026-12-22. The site is built with MUI; [theme/theme.ts](theme/theme.ts) sets the type scale, the shapes (pill buttons without capitals, cards of 16 and bands of 28 pixels) and flat, tonal surfaces instead of shadows. The colour roles in [theme/scheme.ts](theme/scheme.ts) come from the brand palette chosen on 2026-12-23 (#1B4EF5, #3874FF, #5996FF and #F4CEFF on white, with buttons in #1D6FF4) and are the same as in the app; the theme also puts them on `:root` as `--md-*` variables. The stop red #E5383B stays for dots and the last step, never for text.
 
 Headings use Plus Jakarta Sans (600 and 700), the rest Inter (400 to 700). Both have Latin letters only, so Noto Sans Sinhala and Noto Sans Tamil draw Sinhala and Tamil. All four are under the SIL Open Font License; `next/font` downloads them at build time and the site serves them itself, so no request goes to Google. The two Noto fonts are not preloaded; they load only where such text appears. The wordmark of the logo stays in Montserrat outlines.
 

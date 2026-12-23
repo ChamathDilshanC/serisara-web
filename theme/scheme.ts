@@ -3,11 +3,12 @@
  * @description The Material 3 colour roles of Serisara, light scheme. The app uses the same
  *   values (src/theme/tokens.js of serisara-mobile); change both together.
  *
- *   Made with Google's material-color-utilities 0.3.0: primary is the brand blue #1E5FBF
- *   itself, with its containers from the same hue; secondary, error and the surfaces come
- *   from the Tonal Spot scheme of that blue; tertiary from the green #146C3B. Contrast on
- *   `surface`: primary 5.8, on-surface-variant 8.9, error 6.2; every on-colour reaches at
- *   least 6.1 on its colour.
+ *   Since 2026-12-23 the brand palette #1B4EF5, #3874FF, #5996FF and #F4CEFF on white,
+ *   chosen by the owner: primary #1D6FF4 (white on it 4.53; the #2373F4 asked for gives only
+ *   4.35), on-primary-container and secondary the deep blue #1B4EF5, secondary-container the
+ *   blossom pink #F4CEFF, surfaces white with cool blue containers; tertiary and error stay.
+ *   Contrast on `surface`: primary 4.5, on-surface-variant 8.7, error 6.5; every on-colour
+ *   reaches at least 4.5 on its colour.
  * @author ChamathDilshanC
  * @created 2026-12-23
  * @lastModified 2026-12-23
@@ -15,14 +16,14 @@
  */
 
 export const scheme = {
-  primary: "#1E5FBF",
+  primary: "#1D6FF4",
   onPrimary: "#FFFFFF",
-  primaryContainer: "#D8E2FF",
-  onPrimaryContainer: "#004494",
-  secondary: "#575E71",
+  primaryContainer: "#DDE7FF",
+  onPrimaryContainer: "#1B4EF5",
+  secondary: "#1B4EF5",
   onSecondary: "#FFFFFF",
-  secondaryContainer: "#DBE2F9",
-  onSecondaryContainer: "#3F4759",
+  secondaryContainer: "#F4CEFF",
+  onSecondaryContainer: "#4A1460",
   tertiary: "#146C3B",
   onTertiary: "#FFFFFF",
   tertiaryContainer: "#A1F5B7",
@@ -31,19 +32,19 @@ export const scheme = {
   onError: "#FFFFFF",
   errorContainer: "#FFDAD6",
   onErrorContainer: "#93000A",
-  surface: "#F9F9FF",
-  onSurface: "#1A1B20",
-  onSurfaceVariant: "#44474F",
+  surface: "#FFFFFF",
+  onSurface: "#171B26",
+  onSurfaceVariant: "#454B5B",
   surfaceContainerLowest: "#FFFFFF",
-  surfaceContainerLow: "#F3F3FA",
-  surfaceContainer: "#EEEDF4",
-  surfaceContainerHigh: "#E8E7EF",
-  surfaceContainerHighest: "#E2E2E9",
-  outline: "#75777F",
-  outlineVariant: "#C4C6D0",
-  inverseSurface: "#2F3036",
-  inverseOnSurface: "#F0F0F7",
-  inversePrimary: "#ADC6FF",
+  surfaceContainerLow: "#F7F9FF",
+  surfaceContainer: "#F0F4FF",
+  surfaceContainerHigh: "#E9EEFC",
+  surfaceContainerHighest: "#E2E8F8",
+  outline: "#737A8C",
+  outlineVariant: "#C9D0E0",
+  inverseSurface: "#2C3040",
+  inverseOnSurface: "#EFF2FB",
+  inversePrimary: "#A9C4FF",
 } as const;
 
 export type SchemeRole = keyof typeof scheme;

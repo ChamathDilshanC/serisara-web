@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- The brand palette chosen on 2026-12-23, as in the app: white surfaces with cool blue containers, buttons and links in #1D6FF4, the deep blue #1B4EF5 on blue containers and the blossom pink #F4CEFF for chosen states. Blue text, such as links, outlined buttons and the small headings above sections, uses the deep blue #1B4EF5, because #1D6FF4 reaches 4.5:1 only on white. The browser's theme colour is white. The hero shows new screenshots of the app in these colours, with its morphing place cards.
 - Material 3 look, chosen on 2026-12-23: the site is built with MUI instead of Tailwind CSS and shadcn/ui, with tonal surfaces, pill buttons, Material icons and colour roles made from the brand blue, shared with the app. The middle phone of the hero no longer floats.
 - Headings use Plus Jakarta Sans instead of Montserrat; the text stays Inter. The wordmark of the logo is unchanged.
 - New look, as approved on 2026-12-22: a light day sky with frosted glass in the hero, a blue sky card for the weather, numbered steps, a night sky for the download band and a light header and footer. The hero shows new screenshots of the redesigned app: home, the weather and a route.

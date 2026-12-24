@@ -1,4 +1,4 @@
-# Serisara website
+# Serisara - සැරිසරා website
 
 Product website of Serisara, a Sri Lankan travel guide and multi-stop trip planner: what the app does, how it works, answers to common questions, and the terms of use and privacy policy.
 

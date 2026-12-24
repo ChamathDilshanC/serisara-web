@@ -1,4 +1,4 @@
-# Claude Code instructions: Serisara website
+# Claude Code instructions: Serisara - සැරිසරා website
 
 @AGENTS.md
 
